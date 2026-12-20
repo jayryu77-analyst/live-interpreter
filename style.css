@@ -1,0 +1,53 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0f2c);--ink:light-dark(#0c1233,#eef0ff);--soft:light-dark(#565c7c,#a5acd6);--line:light-dark(#d9dcec,#2a3163);--blue:light-dark(#1a37d8,#1a2fae);--wash:light-dark(#eceffe,#161d4a);--hot:#ff5a3c;--err:light-dark(#b3261e,#ff9d8c)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;background:none;border-radius:12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+header{display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--line)}
+header>button{padding:0 12px;font-weight:600}
+.gap{flex:1}
+.seg{display:flex;background:var(--wash);border-radius:14px;padding:3px}
+.seg button{padding:0 20px;font-weight:700}
+.seg [aria-pressed=true]{background:var(--blue);color:#fff}
+#face{flex:0 0 38%;background:var(--wash);transform:rotate(180deg);padding:18px 20px;overflow:hidden;display:flex;align-items:center}
+#faceText{margin:0;font-size:clamp(22px,6.4vw,32px);font-weight:600;line-height:1.35;max-height:100%;overflow:hidden;overflow-wrap:anywhere}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px;width:100%;max-width:900px;margin-inline:auto}
+#empty{padding:32px 0}
+h1{font-size:clamp(30px,8.4vw,44px);line-height:1.2;margin:0 0 12px;word-break:keep-all;text-wrap:balance}
+#empty p{color:var(--soft);margin:0;word-break:keep-all;white-space:pre-line}
+#rows{display:grid;gap:20px;padding:20px 0}
+#rows:empty{display:none}
+.s{color:var(--soft);overflow-wrap:anywhere}
+.t{font-size:19px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.in .t{word-break:keep-all}
+.row:last-child .t{font-size:clamp(23px,6.2vw,34px);line-height:1.38}
+.out{background:var(--wash);border-radius:14px;padding:12px 16px}
+footer{background:var(--blue);color:#fff;padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px}
+footer :focus-visible{outline-color:#fff}
+.opts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opts button,.opts select{background:#ffffff26;border:0;border-radius:12px;min-height:44px;padding:0 12px;font-size:16px;color:#fff}
+.opts option{color:#0c1233;background:#fff}
+#stat{flex:1;text-align:right;font-size:14px;min-width:8em}
+#go{background:#fff;color:#1a37d8;font-weight:700;font-size:20px;min-height:64px;border-radius:18px;width:100%;max-width:868px;margin:auto}
+#go.on{background:var(--hot);color:#25070a}
+#dim{position:fixed;inset:0;background:#000;color:#666;display:grid;place-items:center;z-index:9}
+dialog{width:min(560px,calc(100% - 24px));max-height:88dvh;overflow-y:auto;border:0;border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#060a2199}
+dialog h2{margin:0 0 8px;font-size:22px}
+dialog label{display:block;font-weight:600;margin-top:14px}
+dialog input:not([type=checkbox]),dialog select,dialog textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;margin-top:4px;font-size:16px;font-weight:400}
+dialog p{font-size:14px;color:var(--soft);margin:6px 0;word-break:keep-all}
+dialog a{color:inherit;font-weight:600}
+dialog .warn{color:var(--err);margin-top:14px}
+.ck{display:flex!important;align-items:center;gap:10px;min-height:44px}
+.ck input{width:22px;height:22px;accent-color:#1a37d8;flex:none}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.act button,.it button{background:var(--wash);padding:0 14px;font-weight:600}
+.act .p{background:var(--blue);color:#fff}
+.it{padding:12px 0;border-bottom:1px solid var(--line)}
+.it b{display:block;overflow-wrap:anywhere}.it small{color:var(--soft)}
+.it div{display:flex;gap:8px;margin-top:8px}.it .d{color:var(--err)}
+@media(min-width:800px){#face{flex-basis:32%}}

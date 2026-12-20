@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>실시간 통역</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a37d8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com; style-src 'self'; img-src 'self' data:">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="seg" role="group" aria-label="통역 방식">
+    <button id="mListen" aria-pressed="true">강연</button><button id="mTalk" aria-pressed="false">대화</button>
+  </div>
+  <span class="gap"></span>
+  <button id="bList">기록</button><button id="bSet">설정</button>
+</header>
+
+<section id="face" hidden aria-label="상대방이 보는 화면"><p id="faceText"></p></section>
+
+<main id="main">
+  <div id="empty"><h1 id="eTitle"></h1><p id="eText"></p></div>
+  <div id="rows" aria-live="polite"></div>
+</main>
+
+<footer>
+  <div class="opts">
+    <select id="lang" aria-label="상대 언어" hidden></select>
+    <button id="bSound" aria-pressed="true"></button>
+    <button id="bDim" hidden>화면 어둡게</button>
+    <span id="stat" role="status"></span>
+  </div>
+  <button id="go">통역 시작</button>
+</footer>
+<div id="dim" hidden><p>통역 중입니다. 화면을 누르면 돌아갑니다.</p></div>
+
+<dialog id="dSet"><h2>설정</h2>
+  <label>구글 API 키<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="여기에 붙여넣기"></label>
+  <p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">구글 AI 스튜디오에서 무료로 발급</a>받아 붙여넣으세요. 이 폰에만 저장되고 구글에 연결할 때만 쓰입니다.</p>
+  <label>마이크<select id="micSel"><option value="">자동 선택</option></select></label>
+  <p>강연은 이어폰을 꽂아도 폰 마이크로 듣는 편이 잘 들립니다. 목록은 통역을 한 번 시작한 뒤에 나타납니다.</p>
+  <label class="ck"><input type="checkbox" id="phones">이어폰을 쓰고 있어요</label>
+  <p>끄면 번역을 읽는 동안 마이크를 잠시 멈춰, 스피커 소리가 다시 번역되는 것을 막습니다.</p>
+  <label class="ck"><input type="checkbox" id="faceOn">대화할 때 위쪽 화면을 상대 쪽으로 뒤집기</label>
+  <label>용어집<textarea id="gloss" rows="5" placeholder="한 줄에 하나씩&#10;payout ratio = 배당성향&#10;newbuild = 신조선"></textarea></label>
+  <p class="warn">구글 무료 등급에서는 주고받은 음성과 글이 구글 제품 개선에 쓰일 수 있습니다. 기업 미팅이나 미공개 정보에는 쓰지 마세요.</p>
+  <div class="act"><button class="p" data-x>저장하고 닫기</button></div>
+</dialog>
+
+<dialog id="dList"><h2>기록</h2><p id="lst"></p><div id="items"></div>
+  <div class="act"><button id="bNew">새 기록 시작</button><button data-x>닫기</button></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
