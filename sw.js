@@ -1,5 +1,5 @@
 // 새 버전을 먼저 받고, 인터넷이 없을 때만 저장해 둔 화면을 씁니다.
-const C='rt-v1',F=['./','index.html','style.css','app.js','gemini.js','mic-worklet.js','manifest.webmanifest','icons/icon-192.png'];
+const C='rt-v2',F=['./','index.html','style.css','app.js','gemini.js','mic-worklet.js','manifest.webmanifest','icons/icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('rt-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

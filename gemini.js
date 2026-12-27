@@ -53,6 +53,7 @@ export class Link{
 function reason(e){
   const r=e.reason||'';
   if(/api.?key|unauthenticated|permission/i.test(r))return{stop:true,text:'API 키를 확인해 주세요'};
+  if(/credit|billing|prepay/i.test(r))return{stop:true,text:'구글 결제 크레딧이 바닥났습니다. 결제를 연결하지 않은 새 프로젝트의 키를 쓰거나 크레딧을 충전해 주세요'};
   if(/quota|exhaust|rate|limit/i.test(r)||e.code===1013)return{stop:true,text:'구글 무료 사용량 한도에 걸렸습니다. 나중에 다시 시도해 주세요'};
   if(/not found|not supported/i.test(r))return{stop:true,text:'구글이 이 통역 모델을 지원하지 않습니다'};
   return{stop:false,text:r?'구글 연결 실패: '+r.slice(0,120):'구글에 연결하지 못했습니다. 인터넷과 API 키를 확인해 주세요'};
