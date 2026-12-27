@@ -27,6 +27,7 @@
 <main id="main">
   <div id="empty"><h1 id="eTitle"></h1><p id="eText"></p></div>
   <div id="rows" aria-live="polite"></div>
+  <div id="live"></div>
 </main>
 
 <footer>
@@ -46,7 +47,7 @@
   <label>마이크<select id="micSel"><option value="">자동 선택</option></select></label>
   <p>강연은 이어폰을 꽂아도 폰 마이크로 듣는 편이 잘 들립니다. 목록은 통역을 한 번 시작한 뒤에 나타납니다.</p>
   <label class="ck"><input type="checkbox" id="phones">이어폰을 쓰고 있어요</label>
-  <p>끄면 번역을 읽는 동안 마이크를 잠시 멈춰, 스피커 소리가 다시 번역되는 것을 막습니다.</p>
+  <p>대화 모드에서 끄면, 번역을 읽는 동안 마이크를 잠시 멈춰 스피커 소리가 다시 번역되지 않게 합니다. 강연 모드는 마이크를 멈추지 않습니다.</p>
   <label class="ck"><input type="checkbox" id="faceOn">대화할 때 위쪽 화면을 상대 쪽으로 뒤집기</label>
   <label>용어집<textarea id="gloss" rows="5" placeholder="한 줄에 하나씩&#10;payout ratio = 배당성향&#10;newbuild = 신조선"></textarea></label>
   <p class="warn">구글 무료 등급에서는 주고받은 음성과 글이 구글 제품 개선에 쓰일 수 있습니다. 기업 미팅이나 미공개 정보에는 쓰지 마세요.</p>

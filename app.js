@@ -43,10 +43,10 @@ function own(t,dir){
 }
 class Track{
   constructor(dir){this.dir=dir;this.src='';this.line=null;this.timer=0}
-  addSrc(t){if(this.line){this.line.src+=t;paint(this.line)}else{this.src+=t;if(this.src.length>600)this.src=this.src.slice(-400)}}
+  addSrc(t){if(this.line){this.line.src+=t;paint(this.line)}else{this.src+=t;if(this.src.length>600)this.src=this.src.slice(-400)}live(this)}
   addTgt(t){
     const e=nearEnd();
-    if(!this.line){if(!t.trim())return;this.line={dir:this.dir,at:Date.now(),src:own(this.src,this.dir),tgt:''};this.src='';rec.lines.push(this.line);rowEl(this.line);draw()}
+    if(!this.line){if(!t.trim())return;this.line={dir:this.dir,at:Date.now(),src:mode==='talk'?own(this.src,this.dir):this.src,tgt:''};this.src='';live(this);rec.lines.push(this.line);rowEl(this.line);draw()}
     this.line.tgt+=t;paint(this.line);face(this.line);if(e)toEnd();
     clearTimeout(this.timer);
     if(this.line.tgt.length>70&&/[.!?。！？]["'”’)]*\s*$/.test(this.line.tgt))this.close(true);
@@ -58,8 +58,16 @@ class Track{
       const n=(l.tgt.match(SENT)||[]).length,parts=l.src.match(SENT)||[];
       if(parts.length){const keep=parts.slice(0,n).join('');this.src=l.src.slice(keep.length);l.src=keep}
     }
-    paint(l);this.line=null;save();
+    paint(l);this.line=null;live(this);save();
   }
+}
+// 번역이 오기 전에도 알아들은 말을 바로 보여 줍니다.
+let liveFrom=null;
+function live(tr){
+  const t=(tr.line?'':mode==='talk'?own(tr.src,tr.dir):tr.src).trim();
+  if(!t&&liveFrom&&liveFrom!==tr)return;
+  liveFrom=t?tr:null;const e=nearEnd();$('live').textContent=t.slice(-240);if(t)$('empty').hidden=true;if(e)toEnd();
+  if(mode==='talk'&&t&&tr.dir==='in')$('faceText').textContent=t.slice(-160);
 }
 function face(l){if(mode==='talk')$('faceText').textContent=(l.dir==='out'?l.tgt:l.src).trim().slice(-160)}
 
@@ -76,11 +84,12 @@ function play(data){
   const rate=playUntil-now>4?1.15:1;s.playbackRate.value=rate; // 밀리면 조금 빨리 읽어 따라잡습니다.
   s.start(playUntil);playUntil+=buf.duration/rate;
 }
-const speaking=()=>outCtx&&sound&&!$('phones').checked&&playUntil+.35>outCtx.currentTime;
+// 강연은 한국어로만 옮기므로 스피커 소리가 다시 번역되지 않습니다. 마이크를 막는 건 대화 모드뿐입니다.
+const speaking=()=>outCtx&&sound&&mode==='talk'&&!$('phones').checked&&playUntil+.2>outCtx.currentTime;
 
 async function openMic(){
   const id=$('micSel').value,talk=mode==='talk';
-  return navigator.mediaDevices.getUserMedia({audio:{...(id?{deviceId:{exact:id}}:{}),channelCount:1,echoCancellation:talk||!$('phones').checked,noiseSuppression:talk,autoGainControl:true}});
+  return navigator.mediaDevices.getUserMedia({audio:{...(id?{deviceId:{exact:id}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
 }
 async function listMics(){
   try{
@@ -132,7 +141,7 @@ async function stop(msg){
   stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;
   for(const c of[inCtx,outCtx])try{await c?.close()}catch{}
   inCtx=outCtx=null;try{await lock?.release()}catch{}lock=null;
-  $('dim').hidden=true;save();draw();stat(typeof msg==='string'?msg:'멈췄습니다');
+  $('dim').hidden=true;$('live').textContent='';save();draw();stat(typeof msg==='string'?msg:'멈췄습니다');
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on){wake();outCtx?.resume();inCtx?.resume()}});
 

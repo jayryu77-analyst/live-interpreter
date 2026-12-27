@@ -51,3 +51,4 @@ dialog .warn{color:var(--err);margin-top:14px}
 .it b{display:block;overflow-wrap:anywhere}.it small{color:var(--soft)}
 .it div{display:flex;gap:8px;margin-top:8px}.it .d{color:var(--err)}
 @media(min-width:800px){#face{flex-basis:32%}}
+#live{color:var(--soft);font-size:18px;padding-bottom:20px;overflow-wrap:anywhere}#live:empty{display:none}#live::after{content:' ●';color:var(--hot);font-size:12px}
